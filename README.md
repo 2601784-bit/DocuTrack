@@ -63,6 +63,6 @@ See the `Screenshots` folder.
 All records are **fictional** demonstration data (identification numbers `DEMO-001` ... `DEMO-015`). No real personal information is included.
 
 ## Team Members
-- Abeera Zahir 2605258- MS Access database, tables and relationships
+- Abeera Zaheer 2605258- MS Access database, tables and relationships
 - Amna Hussain Khalid 2601784 - Excel dashboard, Access forms, queries
 - Zainab Amir 2601774 - Reports , analysis and documentation
