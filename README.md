@@ -1,30 +1,68 @@
-# DocuTrack — Smart Personal Document Management & Expiry Alert System
+# DocuTrack
 
-**Course:** CS-181L — Application of ICT Lab (Semester Final Project)  
-**Institution:** Air University, Islamabad  
+**Smart Personal Document Management & Expiry Alert System**
 
-## Project Overview
-**DocuTrack** is a desktop and spreadsheet-based personal document management system built using **MS Access** and **MS Excel**. It enables individuals to organize identity cards, passports, driving licences, educational certificates, insurance policies, and membership cards, automatically track remaining validity days, highlight expiring/expired records, and analyze document trends via an interactive dashboard.
+Semester project for *Application of ICT Lab (CS-181L)*, Air University, Islamabad.
+
+## Introduction
+DocuTrack organizes personal document records (identity cards, passports, driving licences, certificates, insurance and membership documents) and monitors their expiry dates using Microsoft Access and Microsoft Excel.
+
+## Problem Statement
+Manual document management makes it difficult to locate records, remember expiry dates and keep renewal history. DocuTrack provides an organized digital alternative.
+
+## Objectives
+- Store document information, categories and identification numbers
+- Search documents by name, category and identification number
+- Track issue and expiry dates; identify expired and soon-to-expire documents
+- Maintain renewal history
+- Display statistics and charts; generate reports
+
+## Technologies Used
+- Microsoft Access (database, queries, forms, reports)
+- Microsoft Excel (analysis and dashboard)
+- Microsoft Word (documentation)
+- GitHub (repository and version control)
+
+## Main Features
+- Document registration and editing
+- Search by name, category and ID number
+- Expiry tracking with status: **Valid**, **Expiring Soon** (0-30 days), **Expired**, **No Expiry**
+- Renewal history (renewal also updates the document's expiry date)
+- Access reports (all documents, expired documents, renewal history)
+- Excel dashboard with status, category and expiry-timeline charts
+
+## Database Structure
+| Table | Purpose |
+|---|---|
+| `tblUsers` | Document owners |
+| `tblCategories` | Document categories |
+| `tblDocuments` | Document records (FK: UserID, CategoryID) |
+| `tblRenewals` | Renewal history (FK: DocumentID) |
+
+Relationships: one user -> many documents; one category -> many documents; one document -> many renewals (referential integrity enforced).
 
 ## Repository Structure
-```text
-DocuTrack-ICT-Final-Project/
-├── README.md                              # Project overview & setup instructions
-├── DocuTrack_Final_Project_Report.docx    # Complete semester project report & schema documentation
-├── DocuTrack_Analytics_Dashboard.xlsx     # Interactive Excel dashboard, KPIs & 25 sample records
-├── MS_Access_Import_Data/
-│   ├── tblUsers_Import.csv                # Normalized Users table data (4 demo users)
-│   ├── tblCategories_Import.csv           # Normalized Categories lookup data (6 categories)
-│   ├── tblDocuments_Import.csv            # Normalized Documents table data (25 sample records)
-│   └── tblRenewals_Import.csv             # Normalized Renewal History data (8 renewal logs)
-└── MS_Access_Setup_Guide.md               # Step-by-step instructions to assemble .accdb in 15 mins
+```
+DocuTrack/
+├── Database/        Access database (fictional data only) and build script
+├── Excel/           DocuTrack_Dashboard.xlsx
+├── Documentation/   Final report (Word and PDF)
+├── Screenshots/     Application screenshots
+└── README.md
 ```
 
-## Key Features
-- **Normalized Relational Database (3NF):** Four linked tables (`tblUsers`, `tblCategories`, `tblDocuments`, `tblRenewals`) with enforced referential integrity.
-- **Automated Expiry Engine:** Uses `DateDiff()` and nested `IIf()` expressions to classify documents into **Valid**, **Expiring Soon (≤60 days)**, and **Expired**.
-- **Conditional Formatting Alerts:** Color-coded status badges in both MS Access Forms/Reports and MS Excel.
-- **Interactive Excel Dashboard:** Live KPI cards, category-wise breakdown matrix, stacked column chart, and portfolio doughnut chart.
+## Project Screenshots
+See the `Screenshots` folder.
 
-## Ethical Statement
-All records, identification numbers (`ID-DEMO-XXXXX`), and user accounts in this repository are **100% fictional** and created strictly for educational demonstration.
+## How to Open the Project
+1. Open `Database/DocuTrack.accdb` in Microsoft Access (enable content/macros if prompted); start from `frmDashboard`.
+2. Open `Excel/DocuTrack_Dashboard.xlsx`; use *Data -> Refresh All* if it is linked to the Access database. Statuses are calculated from today's date.
+3. Read `Documentation/DocuTrack_Final_Report.pdf` for the full report.
+
+## Privacy
+All records are **fictional** demonstration data (identification numbers `DEMO-001` ... `DEMO-015`). No real personal information is included.
+
+## Team Members
+- Abeera Zahir 2605258- MS Access database, tables and relationships
+- Amna Hussain Khalid 2601784 - Excel dashboard, Access forms, queries
+- Zainab Amir 2601774 - Reports , analysis and documentation
