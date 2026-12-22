@@ -64,5 +64,5 @@ All records are **fictional** demonstration data (identification numbers `DEMO-0
 
 ## Team Members
 - Abeera Zaheer 2605258- MS Access database, tables and relationships
-- Amna Hussain Khalid 2601784 - Excel dashboard, Access forms, queries
+- Amna Hussain Khalid 2601784 - Excel dashboard, Access forms, queries, Reports
 - Zainab Amir 2601774 - Reports , analysis and documentation
